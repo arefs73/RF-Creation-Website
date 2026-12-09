@@ -1,5 +1,8 @@
+'use client';
+
 import React, { useState } from 'react';
 import { SKILL_CATEGORIES } from '../data/mockData';
+import { useModals } from '@/context/ModalContext';
 import {
   Code2,
   Brain,
@@ -15,10 +18,6 @@ import {
   Sparkles
 } from 'lucide-react';
 
-interface SkillsSectionProps {
-  onOpenSupport: () => void;
-}
-
 const categoryIcons: Record<string, any> = {
   development: Code2,
   'ai-ml': Brain,
@@ -27,7 +26,8 @@ const categoryIcons: Record<string, any> = {
   devops: ShieldCheck,
 };
 
-export const SkillsSection: React.FC<SkillsSectionProps> = ({ onOpenSupport }) => {
+export const SkillsSection: React.FC = () => {
+  const { openSupportModal } = useModals();
   const [activeCategoryId, setActiveCategoryId] = useState<string>(SKILL_CATEGORIES[0].id);
 
   const activeCategory = SKILL_CATEGORIES.find((c) => c.id === activeCategoryId) || SKILL_CATEGORIES[0];
@@ -171,7 +171,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ onOpenSupport }) =
                 Get instant answers regarding estimates, technical scope, and architecture
               </p>
               <button
-                onClick={onOpenSupport}
+                onClick={openSupportModal}
                 className="w-full py-3 px-4 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white transition-all shadow-md shadow-teal-600/20"
               >
                 Launch AI Support

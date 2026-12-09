@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
+import Image from 'next/image';
 
 interface LogoProps {
   className?: string;
@@ -7,13 +8,16 @@ interface LogoProps {
 
 export const Logo: React.FC<LogoProps> = ({ className = 'w-full h-full', size }) => {
   return (
-    <img
-      src="/logo.png"
-      alt="RF Craft Logo"
-      className={`${className} object-contain`}
-      style={size ? { width: size, height: size } : undefined}
-      referrerPolicy="no-referrer"
-    />
+    <div className={`relative ${className}`} style={size ? { width: size, height: size } : undefined}>
+      <Image
+        src="/logo.webp"
+        alt="RF Craft Logo"
+        fill
+        sizes="(max-width: 768px) 70px, 140px"
+        className="object-contain"
+        priority
+      />
+    </div>
   );
 };
 

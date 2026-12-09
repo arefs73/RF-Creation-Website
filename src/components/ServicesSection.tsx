@@ -1,6 +1,11 @@
-import React, { useState } from 'react';
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { SERVICES_DATA } from '../data/mockData';
 import { Service } from '../types';
+import { useModals } from '@/context/ModalContext';
 import {
   Globe,
   Cpu,
@@ -17,11 +22,6 @@ import {
   Wrench
 } from 'lucide-react';
 
-interface ServicesSectionProps {
-  onSelectService: (serviceId: string) => void;
-  onOpenQuoteModal: (serviceId?: string) => void;
-}
-
 const getServiceIcon = (iconName: string) => {
   switch (iconName) {
     case 'Globe':
@@ -37,9 +37,22 @@ const getServiceIcon = (iconName: string) => {
   }
 };
 
-export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectService, onOpenQuoteModal }) => {
+export const ServicesSection: React.FC = () => {
+  const { openQuoteModal } = useModals();
+  const searchParams = useSearchParams();
+  const serviceQuery = searchParams.get('service');
+
   const [selectedTabId, setSelectedTabId] = useState<string>(SERVICES_DATA[0].id);
   const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (serviceQuery) {
+      const exists = SERVICES_DATA.some(s => s.id === serviceQuery);
+      if (exists) {
+        setSelectedTabId(serviceQuery);
+      }
+    }
+  }, [serviceQuery]);
 
   const activeService = SERVICES_DATA.find((s) => s.id === selectedTabId) || SERVICES_DATA[0];
 
@@ -86,7 +99,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   }`}
                 >
                   <IconComp className={`w-4 h-4 ${isActive ? 'text-white' : 'text-teal-600'}`} />
-                  <span>0{index + 1}. {service.title.split(' ')[0]} {service.title.split(' ')[1] || ''}</span>
+                  <span>0{index + 1}. {service.tabTitle || service.title}</span>
                 </button>
               );
             })}
@@ -203,19 +216,19 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                 {/* Actions */}
                 <div className="pt-2 space-y-2">
                   <button
-                    onClick={() => onOpenQuoteModal(activeService.id)}
+                    onClick={() => openQuoteModal(activeService.id)}
                     className="w-full flex items-center justify-center gap-2 py-3 rounded-xl font-bold text-xs bg-teal-600 hover:bg-teal-700 text-white shadow-md shadow-teal-600/20 transition-all"
                   >
                     <span>Order & Request Detailed Quote</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
-                  <a
-                    href="#contact"
+                  <Link
+                    href="/contact"
                     className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-semibold text-xs bg-white text-slate-700 hover:text-teal-700 border border-slate-200 transition-colors"
                   >
                     <span>Schedule Consultation</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
 
@@ -278,7 +291,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onSelectServic
                   <button
                     onClick={() => {
                       setSelectedTabId(service.id);
-                      onOpenQuoteModal(service.id);
+                      openQuoteModal(service.id);
                     }}
                     className="text-teal-700 hover:text-teal-800 text-xs font-bold flex items-center gap-1"
                   >

@@ -1,6 +1,7 @@
 export interface Service {
   id: string;
   title: string;
+  tabTitle?: string;
   shortDesc: string;
   fullDesc: string;
   iconName: string;

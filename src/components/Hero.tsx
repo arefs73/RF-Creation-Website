@@ -1,14 +1,16 @@
+'use client';
+
 import React from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { ArrowRight, MessageSquare, Sparkles, CheckCircle2, ShieldCheck, Zap, Globe, LineChart, Cpu, Smartphone } from 'lucide-react';
 import { Logo } from './Logo';
+import { useModals } from '@/context/ModalContext';
 
-interface HeroProps {
-  onNavigate?: (page: string) => void;
-  onOpenSupport: () => void;
-  onOpenQuoteModal: () => void;
-}
+export const Hero: React.FC = () => {
+  const router = useRouter();
+  const { openQuoteModal, openSupportModal } = useModals();
 
-export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenSupport, onOpenQuoteModal }) => {
   return (
     <section id="hero" className="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-slate-50">
       {/* Background Soft Glows & Tech Grid Gradients */}
@@ -30,38 +32,37 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenSupport, onOpenQuo
                 <span>RF Craft • Next-Gen IT Solutions</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-serif font-bold text-slate-900 tracking-tight leading-[1.15] mb-[24px] p-0 max-w-full lg:w-[900px]">
+              <h1 className="text-[53px] font-serif font-bold text-slate-900 tracking-tight leading-[73px] mb-[24px] p-0 max-w-full lg:w-[900px]">
                 Empowering Growth Through{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 via-cyan-600 to-blue-600 inline-block w-auto lg:w-[600px] lg:whitespace-normal">
                   Data & Custom Tech
                 </span>
               </h1>
-
               <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal max-w-xl">
                 <strong className="text-slate-900 font-semibold">RF Craft</strong> provides expert analytics, robust infrastructure, scalable web engineering, and AI integrations tailored for your business.
               </p>
             </div>
 
             {/* 2. Organized Services Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-[20px] pb-[24px] mb-[32px] px-0 lg:pl-[62px] border-y border-slate-200/60 w-full lg:w-[600px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-[22px] pb-[21px] mb-[10px] pl-[58px] border-y border-slate-200/60 w-[682.989px]">
               {[
-                { icon: LineChart, label: 'Data Analytics & Power BI', page: 'services' },
-                { icon: Globe, label: 'Web & WordPress/Elementor', page: 'services' },
-                { icon: Cpu, label: 'Gemini AI Solutions', page: 'services' },
-                { icon: Smartphone, label: 'Mobile Engineering', page: 'services' },
+                { icon: LineChart, label: 'Data Analytics & Power BI', path: '/services?service=data-analysis' },
+                { icon: Globe, label: 'Web & WordPress/Elementor', path: '/services?service=web-design' },
+                { icon: Cpu, label: 'Gemini AI Solutions', path: '/services?service=ai-solutions' },
+                { icon: Smartphone, label: 'Mobile Engineering', path: '/services?service=mobile-apps' },
               ].map((item, idx) => {
                 const IconComp = item.icon;
                 return (
-                  <button
+                  <Link
                     key={idx}
-                    onClick={() => onNavigate?.(item.page)}
+                    href={item.path}
                     className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/60 hover:bg-white border border-transparent hover:border-teal-200 text-sm font-medium text-slate-700 hover:text-teal-800 transition-all shadow-sm hover:shadow-md text-left group w-full lg:w-[294px]"
                   >
                     <div className="p-1.5 rounded-lg bg-teal-50 group-hover:bg-teal-100 transition-colors">
                       <IconComp className="w-4 h-4 text-teal-600" />
                     </div>
                     <span>{item.label}</span>
-                  </button>
+                  </Link>
                 );
               })}
             </div>
@@ -70,7 +71,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenSupport, onOpenQuo
             <div className="flex flex-col space-y-6">
               <div className="flex flex-col sm:flex-row items-center gap-4 lg:w-[500px] lg:pl-[60px]">
                 <button
-                  onClick={onOpenQuoteModal}
+                  onClick={() => openQuoteModal()}
                   className="w-full sm:w-auto flex justify-center items-center gap-2.5 px-6 py-3.5 rounded-xl font-bold text-sm bg-teal-600 hover:bg-teal-700 text-white shadow-lg shadow-teal-600/20 transition-all duration-300 hover:-translate-y-0.5 group"
                 >
                   <span>Request Estimate</span>
@@ -78,7 +79,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenSupport, onOpenQuo
                 </button>
 
                 <button
-                  onClick={onOpenSupport}
+                  onClick={openSupportModal}
                   className="w-full sm:w-auto flex justify-center items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 transition-all duration-200 shadow-sm group"
                 >
                   <MessageSquare className="w-4 h-4 text-teal-600 group-hover:scale-110 transition-transform" />

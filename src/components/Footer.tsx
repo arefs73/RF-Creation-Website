@@ -1,21 +1,10 @@
 import React from 'react';
+import Link from 'next/link';
 import { Shield, Phone, Mail, MapPin, Heart, Sparkles, FileText, User, Building, CheckCircle2 } from 'lucide-react';
 import { Logo } from './Logo';
 import { OFFICE_LOCATION } from '../data/mockData';
 
-interface FooterProps {
-  onNavigate?: (page: string) => void;
-}
-
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const handleNav = (e: React.MouseEvent, pageId: string) => {
-    if (onNavigate) {
-      e.preventDefault();
-      onNavigate(pageId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
+export const Footer: React.FC = () => {
   return (
     <footer className="bg-white border-t border-slate-200 text-slate-600 text-xs">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -47,12 +36,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="lg:col-span-2 space-y-3 text-left">
             <h4 className="text-sm font-serif font-bold text-slate-900">Quick Links</h4>
             <ul className="space-y-2">
-              <li><a href="#home" onClick={(e) => handleNav(e, 'home')} className="hover:text-teal-700 transition-colors">Home</a></li>
-              <li><a href="#services" onClick={(e) => handleNav(e, 'services')} className="hover:text-teal-700 transition-colors">Services</a></li>
-              <li><a href="#skills" onClick={(e) => handleNav(e, 'skills')} className="hover:text-teal-700 transition-colors">Tech Stack</a></li>
-              <li><a href="#gallery" onClick={(e) => handleNav(e, 'gallery')} className="hover:text-teal-700 transition-colors">Portfolio</a></li>
-              <li><a href="#support" onClick={(e) => handleNav(e, 'support')} className="hover:text-teal-700 transition-colors">AI Support</a></li>
-              <li><a href="#contact" onClick={(e) => handleNav(e, 'contact')} className="hover:text-teal-700 transition-colors">Contact & Map</a></li>
+              <li><Link href="/" className="hover:text-teal-700 transition-colors">Home</Link></li>
+              <li><Link href="/services" className="hover:text-teal-700 transition-colors">Services</Link></li>
+              <li><Link href="/expertise" className="hover:text-teal-700 transition-colors">Tech Stack</Link></li>
+              <li><Link href="/projects" className="hover:text-teal-700 transition-colors">Portfolio</Link></li>
+              <li><Link href="/contact" className="hover:text-teal-700 transition-colors">Contact & Map</Link></li>
             </ul>
           </div>
 
@@ -60,11 +48,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="lg:col-span-3 space-y-3 text-left">
             <h4 className="text-sm font-serif font-bold text-slate-900">Specialized Services</h4>
             <ul className="space-y-2">
-              <li><a href="#services" onClick={(e) => handleNav(e, 'services')} className="hover:text-teal-700 transition-colors block">WordPress & Elementor Engineering</a></li>
-              <li><a href="#services" onClick={(e) => handleNav(e, 'services')} className="hover:text-teal-700 transition-colors block">Data Analytics & BI Dashboards</a></li>
-              <li><a href="#services" onClick={(e) => handleNav(e, 'services')} className="hover:text-teal-700 transition-colors block">Computer Infrastructure & Hosting</a></li>
-              <li><a href="#services" onClick={(e) => handleNav(e, 'services')} className="hover:text-teal-700 transition-colors block">Web Architecture & Portals</a></li>
-              <li><a href="#services" onClick={(e) => handleNav(e, 'services')} className="hover:text-teal-700 transition-colors block">Custom AI Models & Gemini Chatbots</a></li>
+              <li><Link href="/services" className="hover:text-teal-700 transition-colors block">WordPress & Elementor Engineering</Link></li>
+              <li><Link href="/services" className="hover:text-teal-700 transition-colors block">Data Analytics & BI Dashboards</Link></li>
+              <li><Link href="/services" className="hover:text-teal-700 transition-colors block">Computer Infrastructure & Hosting</Link></li>
+              <li><Link href="/services" className="hover:text-teal-700 transition-colors block">Web Architecture & Portals</Link></li>
+              <li><Link href="/services" className="hover:text-teal-700 transition-colors block">Custom AI Models & Gemini Chatbots</Link></li>
             </ul>
           </div>
 
@@ -139,14 +127,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <div>
                 <strong className="text-slate-700">SBI Code & Activity:</strong>{' '}
                 <span className="text-slate-600">63100 - Inrichten van computerinfrastructuur, gegevensverwerking, hosting en aanverwante activiteiten</span>
-              </div>
-            </div>
-
-            <div className="p-3 bg-white rounded-xl border border-slate-200 flex items-start gap-2">
-              <FileText className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
-              <div>
-                <strong className="text-slate-700">Activity Description:</strong>{' '}
-                <span className="text-slate-600">Data analist (Data Analyst & IT Infrastructure Services)</span>
               </div>
             </div>
           </div>

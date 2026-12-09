@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
-import { SERVICES_DATA } from '../data/mockData';
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { SERVICES_DATA, OFFICE_LOCATION } from '../data/mockData';
 import {
   X,
   Sparkles,
@@ -9,7 +11,8 @@ import {
   Tag,
   ArrowLeft,
   CheckCircle2,
-  Send
+  Send,
+  AlertCircle
 } from 'lucide-react';
 
 interface QuoteModalProps {
@@ -34,6 +37,36 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   const [contactName, setContactName] = useState('');
   const [contactPhone, setContactPhone] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      if (initialServiceId) {
+        setSelectedServiceId(initialServiceId);
+      } else {
+        setSelectedServiceId(SERVICES_DATA[0].id);
+      }
+      setSubmitted(false);
+      setError(null);
+      setContactName('');
+      setContactPhone('');
+      setSelectedFeatures([]);
+      setDeliverySpeed('normal');
+    }
+  }, [isOpen, initialServiceId, initialProjectTitle]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        onClose();
+      }
+    };
+    if (isOpen) {
+      document.addEventListener('keydown', handleKeyDown);
+      return () => document.removeEventListener('keydown', handleKeyDown);
+    }
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -58,14 +91,49 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
   const estimatedTotal = Math.round((basePriceNum + featureAddon) * speedMultiplier);
 
-  const handleSubmitQuote = (e: React.FormEvent) => {
+  const handleSubmitQuote = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!contactPhone) return;
-    setSubmitted(true);
+    if (!contactPhone || !contactName) return;
+    
+    setIsSubmitting(true);
+    setError(null);
+
+    try {
+      const res = await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          serviceId: selectedServiceId,
+          serviceName: activeService.title,
+          features: selectedFeatures,
+          deliverySpeed,
+          estimatedTotal,
+          contactName,
+          contactPhone,
+          referenceProject: initialProjectTitle
+        }),
+      });
+
+      const data = await res.json();
+      if (data.success) {
+        setSubmitted(true);
+      } else {
+        setError(data.message || 'Error submitting quote request.');
+      }
+    } catch (err) {
+      setError('A network error occurred. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="quote-modal-title"
+    >
       <div className="bg-white border border-slate-200 rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative shadow-2xl overflow-y-auto max-h-[90vh] custom-scrollbar text-left">
         
         {/* Header */}
@@ -75,7 +143,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <Calculator className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-lg font-serif font-bold text-slate-900">Online Project Cost & Timeline Estimator</h3>
+              <h3 id="quote-modal-title" className="text-lg font-serif font-bold text-slate-900">Online Project Cost & Timeline Estimator</h3>
               <span className="text-xs text-slate-500">Instant Smart Scope & Estimate Calculation</span>
             </div>
           </div>
@@ -106,6 +174,12 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
           </div>
         ) : (
           <form onSubmit={handleSubmitQuote} className="space-y-6 pt-4">
+            {error && (
+              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+                <span>{error}</span>
+              </div>
+            )}
             {initialProjectTitle && (
               <div className="p-3 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-800 font-medium">
                 Selected Reference Project: <strong>{initialProjectTitle}</strong>
@@ -225,7 +299,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   required
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
-                  placeholder="+1 (555) 019-2834"
+                  placeholder="+31 6 14167492"
                   className="w-full bg-slate-50 border border-slate-200 focus:border-teal-600 rounded-xl px-3 py-2.5 text-xs text-slate-900 font-mono outline-none"
                 />
               </div>
@@ -233,10 +307,17 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
             <button
               type="submit"
+              disabled={isSubmitting}
               className="w-full py-3.5 rounded-xl font-bold text-xs sm:text-sm bg-teal-600 hover:bg-teal-700 text-white shadow-md shadow-teal-600/20 flex items-center justify-center gap-2"
             >
-              <span>Submit & Receive Detailed Proposal</span>
-              <Send className="w-4 h-4" />
+              {isSubmitting ? (
+                <span>Submitting Request...</span>
+              ) : (
+                <>
+                  <span>Submit & Receive Detailed Proposal</span>
+                  <Send className="w-4 h-4" />
+                </>
+              )}
             </button>
           </form>
         )}

@@ -1,6 +1,9 @@
+'use client';
+
 import React, { useEffect, useRef, useState } from 'react';
 import { OFFICE_LOCATION } from '../data/mockData';
 import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import {
   MapPin,
   Navigation,

@@ -1,41 +1,35 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Shield, Menu, X, Phone, MessageSquare, ChevronRight, Sparkles } from 'lucide-react';
 import { Logo } from './Logo';
+import { useModals } from '@/context/ModalContext';
 
-interface HeaderProps {
-  activePage: string;
-  onNavigate: (page: string) => void;
-  onOpenSupport: () => void;
-  onOpenQuoteModal: () => void;
-}
-
-export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, onOpenSupport, onOpenQuoteModal }) => {
+export const Header: React.FC = () => {
+  const pathname = usePathname();
+  const { openQuoteModal, openSupportModal } = useModals();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { id: 'home', name: 'Home', href: '#home' },
-    { id: 'services', name: 'Services', href: '#services' },
-    { id: 'skills', name: 'Expertise', href: '#skills' },
-    { id: 'gallery', name: 'Projects', href: '#gallery' },
-    { id: 'contact', name: 'Contact & Map', href: '#contact' },
+    { id: '/', name: 'Home', href: '/' },
+    { id: '/services', name: 'Services', href: '/services' },
+    { id: '/expertise', name: 'Expertise', href: '/expertise' },
+    { id: '/projects', name: 'Projects', href: '/projects' },
+    { id: '/contact', name: 'Contact & Map', href: '/contact' },
   ];
 
-  const handleNavClick = (e: React.MouseEvent, pageId: string) => {
-    e.preventDefault();
-    onNavigate(pageId);
+  const handleNavClick = () => {
     setMobileMenuOpen(false);
   };
 
@@ -50,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, onOpenSu
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex items-center justify-between">
           {/* Logo & Brand Name */}
-          <a href="#home" onClick={(e) => handleNavClick(e, 'home')} className="flex items-center gap-3.5 group">
+          <Link href="/" onClick={handleNavClick} className="flex items-center gap-3.5 group">
             <div className="relative flex items-center justify-center w-[70px] h-[70px] -mt-[7px] mx-0 rounded-2xl bg-white border border-teal-200/90 overflow-hidden shadow-xs group-hover:scale-105 group-hover:border-teal-400 transition-all duration-300 p-1">
               <Logo className="w-full h-full" />
             </div>
@@ -65,17 +59,16 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, onOpenSu
                 Data Analytics & IT Solutions
               </span>
             </div>
-          </a>
+          </Link>
 
-          {/* Desktop Navigation Links (Multi-page tabs) */}
+          {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1.5 p-1 rounded-2xl bg-slate-100/80 border border-slate-200/80">
             {navLinks.map((link) => {
-              const isActive = activePage === link.id;
+              const isActive = pathname === link.href;
               return (
-                <a
+                <Link
                   key={link.id}
                   href={link.href}
-                  onClick={(e) => handleNavClick(e, link.id)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all duration-200 ${
                     isActive
                       ? 'bg-teal-600 text-white shadow-xs'
@@ -83,16 +76,15 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, onOpenSu
                   }`}
                 >
                   {link.name}
-                </a>
+                </Link>
               );
             })}
           </nav>
 
           {/* Actions & Buttons */}
           <div className="hidden md:flex items-center gap-3">
-            {/* Quick Support Launcher */}
             <button
-              onClick={onOpenSupport}
+              onClick={openSupportModal}
               className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 border border-slate-200 transition-all duration-200 group"
               title="24/7 AI Smart Support"
             >
@@ -104,16 +96,14 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, onOpenSu
               <span className="text-slate-800 font-medium">AI Support</span>
             </button>
 
-            {/* Quote / Project Order Button */}
             <button
-              onClick={onOpenQuoteModal}
+              onClick={() => openQuoteModal()}
               className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-md shadow-teal-600/20 transition-all duration-200"
             >
               <Sparkles className="w-4 h-4 text-teal-100" />
               <span>Project Quote</span>
             </button>
 
-            {/* Phone direct link */}
             <a
               href="tel:+31614167492"
               className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-teal-600 border border-slate-200 transition-colors"
@@ -126,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, onOpenSu
           {/* Mobile Menu Toggle Button */}
           <div className="flex lg:hidden items-center gap-2">
             <button
-              onClick={onOpenSupport}
+              onClick={openSupportModal}
               className="p-2 rounded-lg bg-slate-100 text-teal-600 border border-slate-200 md:hidden"
               title="AI Support"
             >
@@ -145,15 +135,15 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, onOpenSu
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white/98 border-b border-slate-200 px-4 pt-4 pb-6 space-y-3 mt-2 backdrop-blur-xl animate-in slide-in-from-top duration-200 shadow-lg">
+        <div className="lg:hidden bg-white/98 border-b border-slate-200 px-4 pt-4 pb-6 space-y-3 mt-2 backdrop-blur-xl animate-in slide-in-from-top duration-200 shadow-lg absolute top-[87px] left-0 right-0">
           <div className="flex flex-col space-y-1">
             {navLinks.map((link) => {
-              const isActive = activePage === link.id;
+              const isActive = pathname === link.href;
               return (
-                <a
+                <Link
                   key={link.id}
                   href={link.href}
-                  onClick={(e) => handleNavClick(e, link.id)}
+                  onClick={handleNavClick}
                   className={`flex items-center justify-between px-4 py-3 rounded-xl text-xs font-semibold transition-colors ${
                     isActive
                       ? 'bg-teal-50 text-teal-800 border border-teal-200'
@@ -162,7 +152,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, onOpenSu
                 >
                   <span>{link.name}</span>
                   <ChevronRight className="w-4 h-4 text-slate-400" />
-                </a>
+                </Link>
               );
             })}
           </div>
@@ -171,7 +161,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate, onOpenSu
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
-                onOpenQuoteModal();
+                openQuoteModal();
               }}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-xs font-bold bg-teal-600 text-white shadow-md"
             >

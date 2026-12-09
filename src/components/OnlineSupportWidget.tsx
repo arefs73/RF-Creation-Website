@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useState, useRef, useEffect } from 'react';
 import { ChatMessage } from '../types';
 import {
@@ -17,8 +19,8 @@ import {
 } from 'lucide-react';
 
 interface OnlineSupportWidgetProps {
-  isOpenFloating: boolean;
-  onCloseFloating: () => void;
+  isOpenFloating?: boolean;
+  onCloseFloating?: () => void;
 }
 
 const PRESET_QUESTIONS = [
@@ -49,6 +51,18 @@ export const OnlineSupportWidget: React.FC<OnlineSupportWidgetProps> = ({
   const mainChatContainerRef = useRef<HTMLDivElement>(null);
   const floatingChatContainerRef = useRef<HTMLDivElement>(null);
   const isInitialMount = useRef(true);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpenFloating && onCloseFloating) {
+        onCloseFloating();
+      }
+    };
+    if (isOpenFloating) {
+      document.addEventListener('keydown', handleKeyDown);
+      return () => document.removeEventListener('keydown', handleKeyDown);
+    }
+  }, [isOpenFloating, onCloseFloating]);
 
   useEffect(() => {
     if (isInitialMount.current) {
@@ -107,7 +121,7 @@ export const OnlineSupportWidget: React.FC<OnlineSupportWidgetProps> = ({
       const errorMsg: ChatMessage = {
         id: 'err_' + Date.now(),
         sender: 'bot',
-        text: 'Connection error. You can reach our office directly at +1 (555) 019-2834 or re-send your inquiry.',
+        text: 'Connection error. You can reach our office directly at +31 6 14167492 or re-send your inquiry.',
         timestamp: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
       };
       setMessages((prev) => [...prev, errorMsg]);

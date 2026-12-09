@@ -1,6 +1,10 @@
+'use client';
+
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { PROJECTS_GALLERY } from '../data/mockData';
 import { ProjectItem } from '../types';
+import { useModals } from '@/context/ModalContext';
 import {
   FolderGit2,
   ExternalLink,
@@ -14,11 +18,8 @@ import {
   Sparkles
 } from 'lucide-react';
 
-interface GallerySectionProps {
-  onSelectProjectForQuote: (projectTitle: string) => void;
-}
-
-export const GallerySection: React.FC<GallerySectionProps> = ({ onSelectProjectForQuote }) => {
+export const GallerySection: React.FC = () => {
+  const { openQuoteModal } = useModals();
   const [activeFilter, setActiveFilter] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
@@ -82,11 +83,12 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onSelectProjectF
             >
               {/* Image & Lightbox Trigger */}
               <div className="relative aspect-video overflow-hidden bg-slate-100">
-                <img
+                <Image
                   src={project.image}
                   alt={project.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
 
@@ -200,11 +202,12 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onSelectProjectF
               
               {/* Image Preview */}
               <div className="relative rounded-2xl overflow-hidden aspect-video border border-slate-200">
-                <img
+                <Image
                   src={selectedProject.image}
                   alt={selectedProject.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 800px"
+                  className="object-cover"
                 />
               </div>
 
@@ -257,7 +260,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ onSelectProjectF
                 onClick={() => {
                   const title = selectedProject.title;
                   setSelectedProject(null);
-                  onSelectProjectForQuote(title);
+                  openQuoteModal(undefined, title);
                 }}
                 className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-md shadow-teal-600/20"
               >

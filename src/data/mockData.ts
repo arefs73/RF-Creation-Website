@@ -4,6 +4,7 @@ export const SERVICES_DATA: Service[] = [
   {
     id: 'web-design',
     title: 'Web Engineering & WordPress Development',
+    tabTitle: 'Web Engineering',
     shortDesc: 'Custom web application engineering (React, Next.js), Element page builder design, and hands-on WordPress development, from custom builds and plugin creation to full-site maintenance.',
     fullDesc: 'We deliver end-to-end web software engineering, Element page builder design, and enterprise WordPress solutions. From custom web platforms to multilingual WordPress architectures, custom plugins, WooCommerce store management, and high-performance site maintenance.',
     iconName: 'Globe',
@@ -27,6 +28,7 @@ export const SERVICES_DATA: Service[] = [
   {
     id: 'ai-solutions',
     title: 'AI & Machine Learning Solutions',
+    tabTitle: 'AI & Machine learning',
     shortDesc: 'Custom AI model integration, intelligent Gemini chatbots, NLP document processing, and computer vision automation.',
     fullDesc: 'Automate your business workflows leveraging Gemini models and modern AI engineering. From 24/7 intelligent customer support chatbots to automated text analytics, image recognition, and predictive recommendation systems.',
     iconName: 'Cpu',
@@ -46,6 +48,7 @@ export const SERVICES_DATA: Service[] = [
   {
     id: 'mobile-apps',
     title: 'Mobile App Development (iOS & Android)',
+    tabTitle: 'Mobile Apps',
     shortDesc: 'High-performance mobile application design with engaging UI, smooth animations, and App Store / Google Play publishing.',
     fullDesc: 'Our engineering team crafts native and cross-platform mobile apps using React Native and Flutter frameworks, keeping your business accessible to customers on iOS and Android devices anywhere.',
     iconName: 'Smartphone',
@@ -65,6 +68,7 @@ export const SERVICES_DATA: Service[] = [
   {
     id: 'data-analysis',
     title: 'Data Analytics & Business Intelligence (BI)',
+    tabTitle: 'Data Analytics',
     shortDesc: 'Transform raw enterprise data into actionable executive insights with real-time interactive BI dashboards and automated pipelines.',
     fullDesc: 'We consolidate your scattered sales, marketing, HR, and financial data into real-time visual PowerBI and web dashboards, helping executive teams make data-backed strategic decisions.',
     iconName: 'BarChart3',
@@ -141,13 +145,13 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 export const PROJECTS_GALLERY: ProjectItem[] = [
   {
     id: 'p1',
-    title: 'Smart E-Commerce Platform & Business Intelligence Hub',
+    title: '[Sample] Smart E-Commerce Platform & Business Intelligence Hub',
     category: 'web',
     categoryLabel: 'Web Design',
     image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Ultra-fast online store with inventory management integration and AI analytics dashboard.',
     fullDesc: 'Developed for a nationwide retail chain. Includes sub-second page loads, automated customer loyalty program, multi-gateway checkout, and live executive sales performance metrics.',
-    client: 'OmniChain Retail Corp',
+    client: 'Demo Client: OmniChain Retail Corp',
     impactMetrics: [
       { label: 'Online Revenue Growth', value: '+340%' },
       { label: 'Page Load Speed', value: '0.8s' },
@@ -159,13 +163,13 @@ export const PROJECTS_GALLERY: ProjectItem[] = [
   },
   {
     id: 'p2',
-    title: 'Gemini AI Legal Assistant & Contract Analysis Tool',
+    title: '[Sample] Gemini AI Legal Assistant & Contract Analysis Tool',
     category: 'ai',
     categoryLabel: 'Artificial Intelligence',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Gemini-powered document processing tool for legal summarization and risk clause extraction.',
     fullDesc: 'Enterprise legal management software that analyzes 200-page corporate contracts in seconds, highlighting high-risk clauses with 98.5% precision using Gemini models.',
-    client: 'Sina Global Investments',
+    client: 'Demo Client: Sina Global Investments',
     impactMetrics: [
       { label: 'Attorney Time Saved', value: '85%' },
       { label: 'Risk Detection Accuracy', value: '98.5%' },
@@ -177,13 +181,13 @@ export const PROJECTS_GALLERY: ProjectItem[] = [
   },
   {
     id: 'p3',
-    title: 'Telehealth & Digital Appointment Scheduling Mobile App',
+    title: '[Sample] Telehealth & Digital Appointment Scheduling Mobile App',
     category: 'mobile',
     categoryLabel: 'Mobile App',
     image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Comprehensive iOS & Android healthcare app with e-prescriptions and video consultation.',
     fullDesc: 'Mobile health platform enabling patients to search specialists, book appointments, receive digital prescriptions, and consult doctors via encrypted HD video calls.',
-    client: 'Arad Healthcare Network',
+    client: 'Demo Client: Arad Healthcare Network',
     impactMetrics: [
       { label: 'Active Installs', value: '85,000+' },
       { label: 'App Store Rating', value: '4.8 / 5.0' },
@@ -195,13 +199,13 @@ export const PROJECTS_GALLERY: ProjectItem[] = [
   },
   {
     id: 'p4',
-    title: 'Logistics BI & Fleet Demand Forecasting Dashboard',
+    title: '[Sample] Logistics BI & Fleet Demand Forecasting Dashboard',
     category: 'data',
     categoryLabel: 'Data Analytics',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Transportation data analysis system optimizing route dispatching with predictive algorithms.',
     fullDesc: 'Unified fleet data pipelines into an analytical warehouse, calculating optimal transit routes, fuel efficiency ratios, and estimated arrival times in real time.',
-    client: 'TransPacific Freight Lines',
+    client: 'Demo Client: TransPacific Freight Lines',
     impactMetrics: [
       { label: 'Fuel Cost Reduction', value: '22%' },
       { label: 'Delivery Delay Reduction', value: '40%' },
@@ -213,13 +217,13 @@ export const PROJECTS_GALLERY: ProjectItem[] = [
   },
   {
     id: 'p5',
-    title: 'Online Learning Platform & Webinar Portal',
+    title: '[Sample] Online Learning Platform & Webinar Portal',
     category: 'web',
     categoryLabel: 'Web Design',
     image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Virtual LMS platform with automated quizzes, digital certificates, and live classrooms.',
     fullDesc: 'Built an end-to-end Learning Management System featuring adaptive bitrate video streaming, automated grading, interactive student forums, and smart certificate generation.',
-    client: 'International Knowledge Academy',
+    client: 'Demo Client: International Knowledge Academy',
     impactMetrics: [
       { label: 'Active Learners', value: '45,000+' },
       { label: 'Course Revenue Increase', value: '+280%' },
@@ -231,13 +235,13 @@ export const PROJECTS_GALLERY: ProjectItem[] = [
   },
   {
     id: 'p6',
-    title: 'Industrial Quality Vision Defect Detection System',
+    title: '[Sample] Industrial Quality Vision Defect Detection System',
     category: 'ai',
     categoryLabel: 'Artificial Intelligence',
     image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
     shortDesc: 'Edge AI computer vision pipeline detecting automotive manufacturing defects at high speed.',
     fullDesc: 'Factory automation system utilizing high-resolution cameras and edge AI hardware to inspect structural surface defects at a rate of 50 parts per second.',
-    client: 'Advanced Auto Component Mfg',
+    client: 'Demo Client: Advanced Auto Component Mfg',
     impactMetrics: [
       { label: 'Manufacturing Waste Drop', value: '91%' },
       { label: 'Inspection Speed', value: '50 units/sec' },
